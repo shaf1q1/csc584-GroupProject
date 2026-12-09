@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details #RV-1001 | Residence Voice</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div class="title">Residence<span>Voice</span></div>
+                <div class="subtitle">E-Aduan Kolej System</div>
+            </div>
+
+            <div class="user-profile-box">
+                <span class="user-role-tag">Student Resident</span>
+                <div class="user-profile-name">Muhammad Shafiq</div>
+                <div class="user-profile-meta">2026123456 | Blok P2 (304)</div>
+            </div>
+
+            <div class="sidebar-section-label">Student Menu</div>
+            <ul class="sidebar-menu">
+                <li><a href="student/student-dashboard.html" class="active">My Maintenance Tickets</a></li>
+                <li><a href="student/student-create.html">Submit New Complaint</a></li>
+                <li><a href="student/student-profile.html">My Room &amp; Profile</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="switcher-label">Storyboard Role Views:</span>
+            <div class="switcher-links">
+                <a href="student/student-dashboard.html" class="current-role">Student</a>
+                <a href="technician/technician-dashboard.html">Technician</a>
+                <a href="admin/admin-dashboard.html">Admin</a>
+            </div>
+            <div class="footer-actions">
+                <a href="index.html">Sign Out</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+        <div class="topbar">
+            <div>
+                <div class="breadcrumb">Student Portal / My Maintenance Tickets / Ticket #RV-1001</div>
+                <h1>Maintenance Ticket #RV-1001</h1>
+            </div>
+            <div class="topbar-actions">
+                <span class="period-pill">Submitted: 25 Nov 2026</span>
+                <a href="student/student-dashboard.html" class="btn btn-secondary">&larr; Back to Tickets</a>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <div class="two-col-row">
+                <!-- Left Panel: Complaint Info & Photo Evidence -->
+                <div class="panel" style="margin-bottom: 0;">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Complaint Information &amp; Evidence</h2>
+                            <p class="panel-sub">Auto-routed based on damage category rules</p>
+                        </div>
+                        <span class="badge stat-progress">In Progress</span>
+                    </div>
+
+                    <div class="table-wrap" style="margin-bottom: 16px;">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <th style="width: 38%;">Ticket ID</th>
+                                    <td><strong>#RV-1001</strong></td>
+                                </tr>
+                                <tr>
+                                    <th>Location</th>
+                                    <td>Kolej Perindu &mdash; Blok P2, Room 304</td>
+                                </tr>
+                                <tr>
+                                    <th>Category &amp; Priority</th>
+                                    <td>Electrical &nbsp;<span class="badge prio-high">HIGH</span></td>
+                                </tr>
+                                <tr>
+                                    <th>Assigned Unit</th>
+                                    <td>Electrical Maintenance Unit (En. Hafizul)</td>
+                                </tr>
+                                <tr>
+                                    <th>Issue Description</th>
+                                    <td>Main power socket tripping whenever laptop charger is plugged in.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="form-section" style="margin-bottom: 0; text-align: center;">
+                        <div class="form-section-title" style="text-align: left;">Attached Photo Evidence</div>
+                        <div style="padding: 28px 16px; border: 1px dashed #cbd5e1; border-radius: 6px; background-color: #ffffff; color: #64748b;">
+                            <strong>[ Image Preview: socket_damage_p2_304.jpg ]</strong><br>
+                            <small>Uploaded by resident on 25 Nov 2026, 09:15 AM</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Audit Timeline & Student Rating -->
+                <div class="panel" style="margin-bottom: 0;">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Repair Progress Timeline</h2>
+                            <p class="panel-sub">Status updates logged by maintenance staff</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap" style="margin-bottom: 20px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Status</th>
+                                    <th>Action Note</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap">25 Nov, 09:15 AM</td>
+                                    <td class="nowrap"><span class="badge stat-pending">Pending</span></td>
+                                    <td>Ticket submitted &amp; routed to Electrical Unit.</td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap">25 Nov, 11:30 AM</td>
+                                    <td class="nowrap"><span class="badge stat-progress">In Progress</span></td>
+                                    <td>Technician inspected DB box; replacing faulty MCB switch.</td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap" style="color: #94a3b8;">Awaiting completion</td>
+                                    <td class="nowrap"><span class="badge stat-resolved">Resolved</span></td>
+                                    <td style="color: #94a3b8;">Pending final testing by technician.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="form-section" style="margin-bottom: 0;">
+                        <div class="form-section-title">Resident Verification &amp; Service Rating</div>
+                        <form action="student/student-dashboard.html" method="get">
+                            <div class="form-group">
+                                <label for="serviceRating">Rate Repair Quality (Available once Resolved)</label>
+                                <select id="serviceRating">
+                                    <option>5 Stars - Excellent &amp; Fast Response</option>
+                                    <option>4 Stars - Good Service</option>
+                                    <option>3 Stars - Average</option>
+                                    <option>Reopen Ticket - Issue Still Not Fixed</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentComment">Resident Remarks (Optional)</label>
+                                <textarea id="studentComment" rows="2" placeholder="Leave feedback on the repair work..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-green">Submit Feedback</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

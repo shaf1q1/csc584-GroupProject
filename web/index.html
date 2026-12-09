@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Residence Voice</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-topbar">
+    <div class="brand">Residence<span>Voice</span> &mdash; E-Aduan Kolej</div>
+    <small>Residential College Maintenance Portal</small>
+</div>
+
+<div class="auth-wrapper">
+    <div class="auth-box">
+        <div class="auth-nav-tabs">
+            <a href="index.html" class="active">Sign In</a>
+            <a href="register.html">Student Registration</a>
+        </div>
+
+        <div class="auth-body">
+            <form action="student/student-dashboard.html" method="get">
+
+                <div class="form-group">
+                    <label for="loginId">Matric Number / Staff ID</label>
+                    <input type="text" id="loginId" value="2026123456" placeholder="e.g. 2026123456 or STF-042" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPass">Password</label>
+                    <input type="password" id="loginPass" value="password123" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Sign In to Portal</button>
+            </form>
+        </div>
+
+        <div class="demo-strip">
+            <strong>Quick Storyboard Preview:</strong><br>
+            <a href="student/student-dashboard.html">[Student View]</a>
+            <a href="technician/technician-dashboard.html">[Technician View]</a>
+            <a href="admin/admin-dashboard.html">[Admin View]</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

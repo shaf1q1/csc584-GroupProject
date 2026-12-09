@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Queue | Residence Voice</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div class="title">Residence<span>Voice</span></div>
+                <div class="subtitle">E-Aduan Kolej System</div>
+            </div>
+
+            <div class="user-profile-box">
+                <span class="user-role-tag">Technician Staff</span>
+                <div class="user-profile-name">En. Hafizul Rahman</div>
+                <div class="user-profile-meta">STF-042 | Electrical Unit</div>
+            </div>
+
+            <div class="sidebar-section-label">Technician Menu</div>
+            <ul class="sidebar-menu">
+                <li><a href="technician-dashboard.html" class="active">Assigned Repair Queue</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="switcher-label">Storyboard Role Views:</span>
+            <div class="switcher-links">
+                <a href="../student/student-dashboard.html">Student</a>
+                <a href="technician-dashboard.html" class="current-role">Technician</a>
+                <a href="../admin/admin-dashboard.html">Admin</a>
+            </div>
+            <div class="footer-actions">
+                <a href="../index.html">Sign Out</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+        <div class="topbar">
+            <div>
+                <div class="breadcrumb">Technician Portal / Assigned Repair Queue</div>
+                <h1>Assigned Repair Queue &mdash; Electrical Maintenance Unit</h1>
+            </div>
+            <div class="topbar-actions">
+                <span class="period-pill" style="margin-right: 0;">Auto-Sorted: HIGH &rarr; LOW</span>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- KPI Summary Row -->
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Assigned Active</span>
+                        <span class="kpi-dot blue"></span>
+                    </div>
+                    <div class="kpi-value">3</div>
+                    <div class="kpi-sub">Electrical unit work orders</div>
+                </div>
+
+                <div class="kpi-card red">
+                    <div class="kpi-header">
+                        <span class="kpi-title">High Priority</span>
+                        <span class="kpi-dot red"></span>
+                    </div>
+                    <div class="kpi-value">2</div>
+                    <div class="kpi-sub alert"><a href="#workOrders">1 ticket exceeding 24h SLA</a></div>
+                </div>
+
+                <div class="kpi-card amber">
+                    <div class="kpi-header">
+                        <span class="kpi-title">In Progress</span>
+                        <span class="kpi-dot amber"></span>
+                    </div>
+                    <div class="kpi-value">1</div>
+                    <div class="kpi-sub">Currently being repaired</div>
+                </div>
+
+                <div class="kpi-card green">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Resolved This Month</span>
+                        <span class="kpi-dot green"></span>
+                    </div>
+                    <div class="kpi-value">19</div>
+                    <div class="kpi-sub positive">Avg resolution: 11.2 hrs</div>
+                </div>
+            </div>
+
+            <!-- Repair Queue Table -->
+            <div class="panel" id="workOrders" style="margin-bottom: 0;">
+                <div class="panel-header">
+                    <div>
+                        <h2>Assigned Work Orders (Sorted: HIGH &rarr; LOW)</h2>
+                        <p class="panel-sub">Click any ticket ID to inspect photo evidence, or update repair status directly below</p>
+                    </div>
+                    <div class="filter-bar">
+                        <label for="techStatusFilter">Filter Status:</label>
+                        <select id="techStatusFilter" style="margin-right: 0;">
+                            <option>All Statuses (3)</option>
+                            <option>Pending (1)</option>
+                            <option>In Progress (1)</option>
+                            <option>Resolved (1)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Location</th>
+                                <th>Issue Description</th>
+                                <th>Priority &amp; SLA</th>
+                                <th>Status</th>
+                                <th>Update Status &amp; Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" style="color: #003366; text-decoration: none;"><strong>#RV-1001</strong></a><br>
+                                    <small style="color: #64748b;">25 Nov 2026</small>
+                                </td>
+                                <td class="nowrap">Blok P2 &mdash; <strong>Room 304</strong></td>
+                                <td>Main power socket tripping when laptop charger plugged in.</td>
+                                <td class="nowrap"><span class="badge prio-high">HIGH</span></td>
+                                <td class="nowrap"><span class="badge stat-progress">In Progress</span></td>
+                                <td class="nowrap">
+                                    <form action="technician-dashboard.html" method="get" class="tech-update-row">
+                                        <select>
+                                            <option>Pending</option>
+                                            <option selected>In Progress</option>
+                                            <option>Resolved</option>
+                                        </select>
+                                        <input type="text" value="Replacing MCB switch" placeholder="Action note...">
+                                        <button type="submit" class="btn btn-green btn-sm">Save</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" style="color: #003366; text-decoration: none;"><strong>#RV-1002</strong></a><br>
+                                    <small style="color: #64748b;">24 Nov 2026</small>
+                                </td>
+                                <td class="nowrap">Blok M1 &mdash; <strong>Room 112</strong></td>
+                                <td>Corridor fluorescent light flickering and buzzing loudly.</td>
+                                <td class="nowrap">
+                                    <span class="badge prio-high">HIGH</span>
+                                    <span class="badge stat-dup" style="margin-left: 4px;">SLA Overdue (&gt;24h)</span>
+                                </td>
+                                <td class="nowrap"><span class="badge stat-pending">Pending</span></td>
+                                <td class="nowrap">
+                                    <form action="technician-dashboard.html" method="get" class="tech-update-row">
+                                        <select>
+                                            <option selected>Pending</option>
+                                            <option>In Progress</option>
+                                            <option>Resolved</option>
+                                        </select>
+                                        <input type="text" placeholder="Action note...">
+                                        <button type="submit" class="btn btn-green btn-sm">Save</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" style="color: #003366; text-decoration: none;"><strong>#RV-0995</strong></a><br>
+                                    <small style="color: #64748b;">23 Nov 2026</small>
+                                </td>
+                                <td class="nowrap">Blok P1 &mdash; <strong>Room 208</strong></td>
+                                <td>Study desk lamp switch stiff; replacement completed.</td>
+                                <td class="nowrap"><span class="badge prio-high">HIGH</span></td>
+                                <td class="nowrap"><span class="badge stat-resolved">Resolved</span></td>
+                                <td class="nowrap">
+                                    <small style="color: #2e7d32; font-weight: bold;">Completed (Resolved in 6.5 hrs)</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

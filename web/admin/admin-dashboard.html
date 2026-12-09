@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Analytics | Residence Voice</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div class="title">Residence<span>Voice</span></div>
+                <div class="subtitle">E-Aduan Kolej System</div>
+            </div>
+
+            <div class="user-profile-box">
+                <span class="user-role-tag">College Admin</span>
+                <div class="user-profile-name">Dr. Ahmad Kamal</div>
+                <div class="user-profile-meta">ADM-001 | Hostel Management</div>
+            </div>
+
+            <div class="sidebar-section-label">Admin Menu</div>
+            <ul class="sidebar-menu">
+                <li><a href="admin-dashboard.html" class="active">Maintenance Analytics</a></li>
+                <li><a href="admin-tickets.html">Ticket &amp; Duplicate Control</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="switcher-label">Storyboard Role Views:</span>
+            <div class="switcher-links">
+                <a href="../student/student-dashboard.html">Student</a>
+                <a href="../technician/technician-dashboard.html">Technician</a>
+                <a href="admin-dashboard.html" class="current-role">Admin</a>
+            </div>
+            <div class="footer-actions">
+                <a href="../index.html">Sign Out</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+        <div class="topbar">
+            <div>
+                <div class="breadcrumb">Admin Portal / Maintenance Analytics</div>
+                <h1>Residential College Maintenance Analytics</h1>
+            </div>
+            <div class="topbar-actions">
+                <span class="period-pill">Session: Nov 2026</span>
+                <a href="admin-tickets.html" class="btn btn-primary">Manage Tickets &amp; Duplicates &rarr;</a>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- KPI Summary Cards -->
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total System Tickets</span>
+                        <span class="kpi-dot blue"></span>
+                    </div>
+                    <div class="kpi-value">128</div>
+                    <div class="kpi-sub">Across 4 residential blocks</div>
+                </div>
+
+                <div class="kpi-card green">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Overall Avg Resolution</span>
+                        <span class="kpi-dot green"></span>
+                    </div>
+                    <div class="kpi-value">16.4 hrs</div>
+                    <div class="kpi-sub positive">Within 24.0 hrs target SLA</div>
+                </div>
+
+                <div class="kpi-card amber">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Pending / In Progress</span>
+                        <span class="kpi-dot amber"></span>
+                    </div>
+                    <div class="kpi-value">23</div>
+                    <div class="kpi-sub">14 Pending &bull; 9 In Progress</div>
+                </div>
+
+                <div class="kpi-card red">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Flagged Duplicates</span>
+                        <span class="kpi-dot red"></span>
+                    </div>
+                    <div class="kpi-value">2</div>
+                    <div class="kpi-sub alert"><a href="admin-tickets.html">Review &amp; remove duplicates &rarr;</a></div>
+                </div>
+            </div>
+
+            <!-- Two Analytical Charts -->
+            <div class="two-col-row">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>1. Average Resolution Time per Block</h2>
+                            <p class="panel-sub">Target completion benchmark: under 24.0 hours</p>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><i class="dot-sm green"></i> Fast</span>
+                            <span class="legend-item"><i class="dot-sm blue"></i> Normal</span>
+                            <span class="legend-item"><i class="dot-sm amber"></i> Slow</span>
+                        </div>
+                    </div>
+
+                    <div class="bar-row">
+                        <div class="bar-label">
+                            <span>Kolej Perindu &mdash; Blok P1</span>
+                            <strong>11.0 Hours</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill green" style="width: 42%;"></div></div>
+                    </div>
+
+                    <div class="bar-row">
+                        <div class="bar-label">
+                            <span>Kolej Perindu &mdash; Blok P2</span>
+                            <strong>14.5 Hours</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill green" style="width: 55%;"></div></div>
+                    </div>
+
+                    <div class="bar-row">
+                        <div class="bar-label">
+                            <span>Kolej Mawar &mdash; Blok M1</span>
+                            <strong>17.8 Hours</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 68%;"></div></div>
+                    </div>
+
+                    <div class="bar-row" style="margin-bottom: 0;">
+                        <div class="bar-label">
+                            <span>Kolej Seroja &mdash; Blok S1</span>
+                            <strong>19.5 Hours</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill amber" style="width: 78%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>2. Volume of Tickets by Damage Category</h2>
+                            <p class="panel-sub">Distribution of 128 reported maintenance issues</p>
+                        </div>
+                    </div>
+
+                    <div class="bar-row">
+                        <div class="bar-label">
+                            <span>Electrical <span class="badge prio-high" style="margin-left: 6px;">HIGH</span></span>
+                            <strong>54 Tickets (42%)</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 42%;"></div></div>
+                    </div>
+
+                    <div class="bar-row">
+                        <div class="bar-label">
+                            <span>Plumbing <span class="badge prio-med" style="margin-left: 6px;">MEDIUM</span></span>
+                            <strong>38 Tickets (30%)</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill green" style="width: 30%;"></div></div>
+                    </div>
+
+                    <div class="bar-row">
+                        <div class="bar-label">
+                            <span>Civil &amp; Structure <span class="badge prio-med" style="margin-left: 6px;">MEDIUM</span></span>
+                            <strong>22 Tickets (17%)</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill amber" style="width: 17%;"></div></div>
+                    </div>
+
+                    <div class="bar-row" style="margin-bottom: 0;">
+                        <div class="bar-label">
+                            <span>Furniture &amp; Carpentry <span class="badge prio-low" style="margin-left: 6px;">LOW</span></span>
+                            <strong>14 Tickets (11%)</strong>
+                        </div>
+                        <div class="bar-track"><div class="bar-fill slate" style="width: 11%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technician Performance Summary -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>3. Technician Performance Summary</h2>
+                        <p class="panel-sub">Workload distribution and resolution efficiency across 4 technical units</p>
+                    </div>
+                    <span class="period-pill" style="margin-right: 0;">4 Active Staff</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Staff ID</th>
+                                <th>Technician Name</th>
+                                <th>Technical Unit</th>
+                                <th class="num-col">Assigned</th>
+                                <th class="num-col">Resolved</th>
+                                <th class="num-col">Active</th>
+                                <th class="num-col">Avg Resolution</th>
+                                <th class="num-col">Completion Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="nowrap"><span class="staff-id">STF-042</span></td>
+                                <td class="nowrap"><strong>En. Hafizul Rahman</strong></td>
+                                <td class="nowrap">Electrical Unit</td>
+                                <td class="num-col">42</td>
+                                <td class="num-col">39</td>
+                                <td class="num-col">3</td>
+                                <td class="nowrap num-col">11.2 Hours</td>
+                                <td class="nowrap num-col"><span class="badge stat-resolved">92.8%</span></td>
+                            </tr>
+                            <tr>
+                                <td class="nowrap"><span class="staff-id">STF-019</span></td>
+                                <td class="nowrap"><strong>En. Khairul Anuar</strong></td>
+                                <td class="nowrap">Plumbing Unit</td>
+                                <td class="num-col">35</td>
+                                <td class="num-col">31</td>
+                                <td class="num-col">4</td>
+                                <td class="nowrap num-col">15.6 Hours</td>
+                                <td class="nowrap num-col"><span class="badge stat-resolved">88.5%</span></td>
+                            </tr>
+                            <tr>
+                                <td class="nowrap"><span class="staff-id">STF-027</span></td>
+                                <td class="nowrap"><strong>En. Rajan Subramaniam</strong></td>
+                                <td class="nowrap">Civil &amp; Structure Unit</td>
+                                <td class="num-col">31</td>
+                                <td class="num-col">26</td>
+                                <td class="num-col">5</td>
+                                <td class="nowrap num-col">20.8 Hours</td>
+                                <td class="nowrap num-col"><span class="badge stat-progress">83.9%</span></td>
+                            </tr>
+                            <tr>
+                                <td class="nowrap"><span class="staff-id">STF-031</span></td>
+                                <td class="nowrap"><strong>En. Zulkifli Ahmad</strong></td>
+                                <td class="nowrap">Carpentry Unit</td>
+                                <td class="num-col">24</td>
+                                <td class="num-col">22</td>
+                                <td class="num-col">2</td>
+                                <td class="nowrap num-col">11.0 Hours</td>
+                                <td class="nowrap num-col"><span class="badge stat-resolved">91.7%</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Announcement Publisher -->
+            <div class="panel" style="margin-bottom: 0;">
+                <div class="panel-header">
+                    <div>
+                        <h2>4. Publish Hostel Maintenance Notice</h2>
+                        <p class="panel-sub">Broadcast scheduled utility shutdowns to the Student Portal to prevent duplicate complaints</p>
+                    </div>
+                    <span class="period-pill" style="margin-right: 0;">Synced with Student Portal</span>
+                </div>
+
+                <form action="admin-dashboard.html" method="get">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="noticeBlock">Target Residential Block</label>
+                            <select id="noticeBlock">
+                                <option selected>Kolej Perindu &mdash; Blok P1 &amp; P2</option>
+                                <option>Kolej Mawar &mdash; Blok M1</option>
+                                <option>Kolej Seroja &mdash; Blok S1</option>
+                                <option>All Residential Blocks</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="noticeTitle">Notice Title &amp; Maintenance Schedule</label>
+                            <input type="text" id="noticeTitle" value="Water Tank Cleaning (28 Nov 2026, 10:00 AM - 2:00 PM)" required>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 4px;">
+                        <small style="color: #64748b;">Active notice currently visible on Student Dashboard</small>
+                        <button type="submit" class="btn btn-primary">Publish Notice to Students</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

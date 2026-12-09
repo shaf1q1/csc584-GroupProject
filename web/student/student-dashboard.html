@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tickets | Residence Voice</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <div class="title">Residence<span>Voice</span></div>
+                <div class="subtitle">E-Aduan Kolej System</div>
+            </div>
+
+            <div class="user-profile-box">
+                <span class="user-role-tag">Student Resident</span>
+                <div class="user-profile-name">Muhammad Shafiq</div>
+                <div class="user-profile-meta">2026123456 | Blok P2 (304)</div>
+            </div>
+
+            <div class="sidebar-section-label">Student Menu</div>
+            <ul class="sidebar-menu">
+                <li><a href="student-dashboard.html" class="active">My Maintenance Tickets</a></li>
+                <li><a href="student-create.html">Submit New Complaint</a></li>
+                <li><a href="student-profile.html">My Room &amp; Profile</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="switcher-label">Storyboard Role Views:</span>
+            <div class="switcher-links">
+                <a href="student-dashboard.html" class="current-role">Student</a>
+                <a href="../technician/technician-dashboard.html">Technician</a>
+                <a href="../admin/admin-dashboard.html">Admin</a>
+            </div>
+            <div class="footer-actions">
+                <a href="../index.html">Sign Out</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+        <div class="topbar">
+            <div>
+                <div class="breadcrumb">Student Portal / My Maintenance Tickets</div>
+                <h1>My Maintenance Tickets</h1>
+            </div>
+            <div class="topbar-actions">
+                <span class="period-pill">Kolej Perindu &bull; Blok P2 (304)</span>
+                <a href="student-create.html" class="btn btn-primary">+ Submit New Complaint</a>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- KPI Summary Row -->
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Submitted</span>
+                        <span class="kpi-dot blue"></span>
+                    </div>
+                    <div class="kpi-value">4</div>
+                    <div class="kpi-sub">Session 2026/2027 records</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Pending Review</span>
+                        <span class="kpi-dot blue"></span>
+                    </div>
+                    <div class="kpi-value">1</div>
+                    <div class="kpi-sub">Awaiting technician visit</div>
+                </div>
+
+                <div class="kpi-card amber">
+                    <div class="kpi-header">
+                        <span class="kpi-title">In Progress</span>
+                        <span class="kpi-dot amber"></span>
+                    </div>
+                    <div class="kpi-value">1</div>
+                    <div class="kpi-sub">Repair currently underway</div>
+                </div>
+
+                <div class="kpi-card green">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Resolved</span>
+                        <span class="kpi-dot green"></span>
+                    </div>
+                    <div class="kpi-value">2</div>
+                    <div class="kpi-sub positive">Completed &amp; verified</div>
+                </div>
+            </div>
+
+            <!-- Scheduled Maintenance Notice -->
+            <div class="panel" style="border-left: 4px solid #ed6c02; padding: 14px 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                    <div>
+                        <span class="badge prio-med" style="margin-right: 8px;">College Notice</span>
+                        <strong>Scheduled Water Supply Maintenance (Kolej Perindu &mdash; Blok P1 &amp; P2)</strong>
+                        <p class="panel-sub" style="margin-top: 4px;">
+                            Water tank cleaning on <strong>28 Nov 2026 (10:00 AM &ndash; 2:00 PM)</strong>. Please avoid submitting duplicate plumbing tickets during this maintenance window.
+                        </p>
+                    </div>
+                    <span class="period-pill" style="margin-right: 0;">Posted by Admin</span>
+                </div>
+            </div>
+
+            <!-- Full-Width Static Tickets Table -->
+            <div class="panel" style="margin-bottom: 0;">
+                <div class="panel-header">
+                    <div>
+                        <h2>Complaint History &amp; Repair Status</h2>
+                        <p class="panel-sub">Click on any ticket ID or action button to view repair progress and leave service feedback</p>
+                    </div>
+                    <div class="filter-bar">
+                        <label for="stuStatusFilter">Filter Status:</label>
+                        <select id="stuStatusFilter" style="margin-right: 0;">
+                            <option>All Tickets (4)</option>
+                            <option>Pending (1)</option>
+                            <option>In Progress (1)</option>
+                            <option>Resolved (2)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Date</th>
+                                <th>Category &amp; Issue Description</th>
+                                <th>Priority</th>
+                                <th>Routed Unit</th>
+                                <th>Status</th>
+                                <th>Technician Remarks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" style="color: #003366; text-decoration: none;"><strong>#RV-1001</strong></a>
+                                </td>
+                                <td class="nowrap">25 Nov 2026</td>
+                                <td><strong>Electrical</strong> &mdash; Main power socket tripping when laptop charger plugged in.</td>
+                                <td class="nowrap"><span class="badge prio-high">HIGH</span></td>
+                                <td class="nowrap">Electrical Unit</td>
+                                <td class="nowrap"><span class="badge stat-progress">In Progress</span></td>
+                                <td>Replacing MCB switch</td>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" class="btn btn-secondary btn-sm">Track</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" style="color: #003366; text-decoration: none;"><strong>#RV-1003</strong></a>
+                                </td>
+                                <td class="nowrap">24 Nov 2026</td>
+                                <td><strong>Plumbing</strong> &mdash; Bathroom water tap leaking continuously even when closed.</td>
+                                <td class="nowrap"><span class="badge prio-med">MEDIUM</span></td>
+                                <td class="nowrap">Plumbing Unit</td>
+                                <td class="nowrap"><span class="badge stat-pending">Pending</span></td>
+                                <td>Awaiting plumber inspection</td>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" class="btn btn-secondary btn-sm">Track</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" style="color: #003366; text-decoration: none;"><strong>#RV-0992</strong></a>
+                                </td>
+                                <td class="nowrap">19 Nov 2026</td>
+                                <td><strong>Civil &amp; Structure</strong> &mdash; Main door lock cylinder jammed from outside.</td>
+                                <td class="nowrap"><span class="badge prio-med">MEDIUM</span></td>
+                                <td class="nowrap">Civil &amp; Structure Unit</td>
+                                <td class="nowrap"><span class="badge stat-resolved">Resolved</span></td>
+                                <td>Replaced door lockset</td>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" class="btn btn-secondary btn-sm">Rate / View</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" style="color: #003366; text-decoration: none;"><strong>#RV-0988</strong></a>
+                                </td>
+                                <td class="nowrap">15 Nov 2026</td>
+                                <td><strong>Furniture</strong> &mdash; Wardrobe door hinge loose and detached.</td>
+                                <td class="nowrap"><span class="badge prio-low">LOW</span></td>
+                                <td class="nowrap">Carpentry Unit</td>
+                                <td class="nowrap"><span class="badge stat-resolved">Resolved</span></td>
+                                <td>Installed new steel hinges</td>
+                                <td class="nowrap">
+                                    <a href="../ticket-details.html" class="btn btn-secondary btn-sm">Rate / View</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
