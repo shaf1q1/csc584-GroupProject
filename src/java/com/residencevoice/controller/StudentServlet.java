@@ -8,10 +8,9 @@ import com.residencevoice.model.Ticket;
 import com.residencevoice.model.TicketLog;
 import com.residencevoice.model.User;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
@@ -38,7 +37,11 @@ public class StudentServlet extends HttpServlet {
             throws ServletException, IOException {
 
         HttpSession session = request.getSession(false);
-        User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
+        User currentUser = null;
+        if (session != null) {
+            currentUser = (User) session.getAttribute("currentUser");
+        }
+
         if (currentUser == null || !"STUDENT".equalsIgnoreCase(currentUser.getRole())) {
             response.sendRedirect(request.getContextPath() + "/index.jsp");
             return;
@@ -54,13 +57,17 @@ public class StudentServlet extends HttpServlet {
 
         if ("dashboard".equals(action)) {
             String statusFilter = request.getParameter("status");
+            if (statusFilter == null) {
+                statusFilter = "ALL";
+            }
+
             List<Ticket> allMyTickets = ticketDAO.getTicketsByStudent(currentUser.getUserId(), "ALL");
             List<Ticket> filteredTickets = ticketDAO.getTicketsByStudent(currentUser.getUserId(), statusFilter);
             Notice latestNotice = noticeDAO.getLatestNoticeForBlock(currentUser.getResidentialBlock());
 
             request.setAttribute("allMyTickets", allMyTickets);
             request.setAttribute("ticketList", filteredTickets);
-            request.setAttribute("selectedStatus", (statusFilter == null) ? "ALL" : statusFilter);
+            request.setAttribute("selectedStatus", statusFilter);
             request.setAttribute("latestNotice", latestNotice);
             request.getRequestDispatcher("student/student-dashboard.jsp").forward(request, response);
 
@@ -101,7 +108,11 @@ public class StudentServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
 
         HttpSession session = request.getSession(false);
-        User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
+        User currentUser = null;
+        if (session != null) {
+            currentUser = (User) session.getAttribute("currentUser");
+        }
+
         if (currentUser == null || !"STUDENT".equalsIgnoreCase(currentUser.getRole())) {
             response.sendRedirect(request.getContextPath() + "/index.jsp");
             return;
@@ -111,7 +122,7 @@ public class StudentServlet extends HttpServlet {
         TicketDAO ticketDAO = new TicketDAO();
         UserDAO userDAO = new UserDAO();
 
-        // Action 1: Submit New Maintenance Ticket (CREATE in CRUD)
+        // Action 1: Submit New Maintenance Ticket
         if ("submitTicket".equals(action)) {
             Ticket ticket = new Ticket();
             ticket.setStudentId(currentUser.getUserId());
@@ -120,7 +131,7 @@ public class StudentServlet extends HttpServlet {
             ticket.setCategory(request.getParameter("ticketCategory"));
             ticket.setDescription(request.getParameter("ticketDesc").trim());
 
-            // Safe photo upload using Files.copy inside isolated try-catch
+            // Save uploaded photo into permanent folder in user home directory
             String fileName = "";
             try {
                 Part filePart = request.getPart("ticketPhoto");
@@ -128,18 +139,25 @@ public class StudentServlet extends HttpServlet {
                     String submittedName = new File(filePart.getSubmittedFileName()).getName();
                     if (!submittedName.isEmpty()) {
                         fileName = System.currentTimeMillis() + "_" + submittedName;
-                        String uploadPath = getServletContext().getRealPath("/uploads");
-                        if (uploadPath == null) {
-                            uploadPath = System.getProperty("user.home") + File.separator + "ResidenceVoice_Uploads";
-                        }
+                        String uploadPath = System.getProperty("user.home") + File.separator + "ResidenceVoice_Uploads";
+
                         File uploadDir = new File(uploadPath);
                         if (!uploadDir.exists()) {
                             uploadDir.mkdirs();
                         }
+
                         File targetFile = new File(uploadDir, fileName);
-                        InputStream fileContent = filePart.getInputStream();
-                        Files.copy(fileContent, targetFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                        fileContent.close();
+                        InputStream in = filePart.getInputStream();
+                        FileOutputStream out = new FileOutputStream(targetFile);
+
+                        byte[] buffer = new byte[4096];
+                        int bytesRead;
+                        while ((bytesRead = in.read(buffer)) != -1) {
+                            out.write(buffer, 0, bytesRead);
+                        }
+
+                        in.close();
+                        out.close();
                     }
                 }
             } catch (Exception e) {
@@ -151,7 +169,7 @@ public class StudentServlet extends HttpServlet {
             ticketDAO.createTicket(ticket);
             response.sendRedirect(request.getContextPath() + "/StudentServlet?action=dashboard&msg=submitted");
 
-        // Action 2: Update Student Profile & Room Placement (UPDATE in CRUD)
+        // Action 2: Update Student Profile & Room Placement
         } else if ("updateProfile".equals(action)) {
             String phone = request.getParameter("stuPhone").trim();
             String block = request.getParameter("updateBlock");
@@ -175,7 +193,7 @@ public class StudentServlet extends HttpServlet {
             session.setAttribute("currentUser", currentUser);
             response.sendRedirect(request.getContextPath() + "/StudentServlet?action=profile&msg=updated");
 
-        // Action 3: Submit Service Rating or Reopen Ticket (UPDATE in CRUD)
+        // Action 3: Submit Service Rating or Reopen Ticket
         } else if ("submitFeedback".equals(action)) {
             int ticketId = Integer.parseInt(request.getParameter("ticketId"));
             int rating = Integer.parseInt(request.getParameter("serviceRating"));

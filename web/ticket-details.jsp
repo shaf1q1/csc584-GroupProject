@@ -27,12 +27,18 @@
     }
 
     String prioClass = "prio-med";
-    if ("HIGH".equalsIgnoreCase(ticket.getPriority())) prioClass = "prio-high";
-    else if ("LOW".equalsIgnoreCase(ticket.getPriority())) prioClass = "prio-low";
+    if ("HIGH".equalsIgnoreCase(ticket.getPriority())) {
+        prioClass = "prio-high";
+    } else if ("LOW".equalsIgnoreCase(ticket.getPriority())) {
+        prioClass = "prio-low";
+    }
 
     String statClass = "stat-pending";
-    if ("In Progress".equalsIgnoreCase(ticket.getStatus())) statClass = "stat-progress";
-    else if ("Resolved".equalsIgnoreCase(ticket.getStatus())) statClass = "stat-resolved";
+    if ("In Progress".equalsIgnoreCase(ticket.getStatus())) {
+        statClass = "stat-progress";
+    } else if ("Resolved".equalsIgnoreCase(ticket.getStatus())) {
+        statClass = "stat-resolved";
+    }
 
     SimpleDateFormat dateFmt = new SimpleDateFormat("dd MMM yyyy");
     SimpleDateFormat logFmt = new SimpleDateFormat("dd MMM, hh:mm a");
@@ -126,8 +132,15 @@
                                     <td><%= ticket.getCategory() %> &nbsp;<span class="badge <%= prioClass %>"><%= ticket.getPriority() %></span></td>
                                 </tr>
                                 <tr>
-                                    <th>Assigned Unit</th>
-                                    <td><%= ticket.getAssignedUnit() %></td>
+                                    <th>Assigned Unit &amp; Staff</th>
+                                    <td>
+                                        <strong><%= ticket.getAssignedUnit() %></strong>
+                                        <% if (ticket.getAssignedTechName() != null && !ticket.getAssignedTechName().isEmpty()) { %>
+                                            &mdash; <%= ticket.getAssignedTechName() %> (<%= ticket.getAssignedTechId() %>)
+                                        <% } else { %>
+                                            &mdash; <em>Pending Staff Assignment</em>
+                                        <% } %>
+                                    </td>
                                 </tr>
                                 <tr>
                                     <th>Issue Description</th>
@@ -141,7 +154,7 @@
                         <div class="form-section-title" style="text-align: left;">Attached Photo Evidence</div>
                         <% if (ticket.getPhotoName() != null && !ticket.getPhotoName().isEmpty()) { %>
                             <div style="padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #ffffff;">
-                                <img src="${pageContext.request.contextPath}/uploads/<%= ticket.getPhotoName() %>"
+                                <img src="${pageContext.request.contextPath}/ImageServlet?name=<%= ticket.getPhotoName() %>"
                                      alt="Damage Evidence"
                                      onclick="openZoomModal(this.src)"
                                      title="Click to enlarge photo"
@@ -178,8 +191,11 @@
                             <% if (logs != null) {
                                 for (TicketLog log : logs) {
                                     String lClass = "stat-pending";
-                                    if ("In Progress".equalsIgnoreCase(log.getStatus())) lClass = "stat-progress";
-                                    else if ("Resolved".equalsIgnoreCase(log.getStatus())) lClass = "stat-resolved";
+                                    if ("In Progress".equalsIgnoreCase(log.getStatus())) {
+                                        lClass = "stat-progress";
+                                    } else if ("Resolved".equalsIgnoreCase(log.getStatus())) {
+                                        lClass = "stat-resolved";
+                                    }
                             %>
                                 <tr>
                                     <td class="nowrap"><%= logFmt.format(log.getLoggedAt()) %></td>
@@ -192,7 +208,12 @@
                         </table>
                     </div>
 
-                    <% if ("STUDENT".equalsIgnoreCase(currentUser.getRole()) && "Resolved".equalsIgnoreCase(ticket.getStatus())) { %>
+                    <% if ("STUDENT".equalsIgnoreCase(currentUser.getRole()) && "Resolved".equalsIgnoreCase(ticket.getStatus())) {
+                        String existingComment = "";
+                        if (ticket.getStudentComment() != null) {
+                            existingComment = ticket.getStudentComment();
+                        }
+                    %>
                     <div class="form-section" style="margin-bottom: 0;">
                         <div class="form-section-title">Resident Verification &amp; Service Rating</div>
                         <form action="${pageContext.request.contextPath}/StudentServlet" method="post">
@@ -210,7 +231,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="studentComment">Resident Remarks (Optional)</label>
-                                <textarea id="studentComment" name="studentComment" rows="2" placeholder="Leave feedback on the repair work..."><%= (ticket.getStudentComment() != null) ? ticket.getStudentComment() : "" %></textarea>
+                                <textarea id="studentComment" name="studentComment" rows="2" placeholder="Leave feedback on the repair work..."><%= existingComment %></textarea>
                             </div>
                             <button type="submit" class="btn btn-green">Submit Feedback</button>
                         </form>

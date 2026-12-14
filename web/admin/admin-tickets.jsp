@@ -14,7 +14,11 @@
     String selectedFilter = (String) request.getAttribute("selectedFilter");
     String keyword = (String) request.getAttribute("keyword");
 
-    int totalCount = (allTickets != null) ? allTickets.size() : 0;
+    int totalCount = 0;
+    if (allTickets != null) {
+        totalCount = allTickets.size();
+    }
+
     int validActiveCount = 0;
     int overdueCount = 0;
     int duplicateCount = 0;
@@ -25,7 +29,9 @@
                 duplicateCount++;
             } else if (!"Resolved".equalsIgnoreCase(t.getStatus())) {
                 validActiveCount++;
-                if (t.isOverdue()) overdueCount++;
+                if (t.isOverdue()) {
+                    overdueCount++;
+                }
             }
         }
     }
@@ -90,7 +96,7 @@
                 </div>
             <% } else if ("reassigned".equals(msg)) { %>
                 <div style="background:#dbeafe; color:#1e40af; padding:12px 16px; border-radius:6px; margin-bottom:16px; font-size:13.5px;">
-                    Ticket reassigned to the updated technical unit!
+                    Ticket reassigned to the updated technical unit and technician!
                 </div>
             <% } %>
 
@@ -175,14 +181,30 @@
                         <% } else {
                             for (Ticket t : ticketList) {
                                 String prioClass = "prio-med";
-                                if ("HIGH".equalsIgnoreCase(t.getPriority())) prioClass = "prio-high";
-                                else if ("LOW".equalsIgnoreCase(t.getPriority())) prioClass = "prio-low";
+                                if ("HIGH".equalsIgnoreCase(t.getPriority())) {
+                                    prioClass = "prio-high";
+                                } else if ("LOW".equalsIgnoreCase(t.getPriority())) {
+                                    prioClass = "prio-low";
+                                }
 
                                 String statClass = "stat-pending";
-                                if ("In Progress".equalsIgnoreCase(t.getStatus())) statClass = "stat-progress";
-                                else if ("Resolved".equalsIgnoreCase(t.getStatus())) statClass = "stat-resolved";
+                                if ("In Progress".equalsIgnoreCase(t.getStatus())) {
+                                    statClass = "stat-progress";
+                                } else if ("Resolved".equalsIgnoreCase(t.getStatus())) {
+                                    statClass = "stat-resolved";
+                                }
+
+                                String techDisplayName = "Unassigned";
+                                if (t.getAssignedTechName() != null && !t.getAssignedTechName().isEmpty()) {
+                                    techDisplayName = t.getAssignedTechName();
+                                }
+
+                                String rowBg = "";
+                                if (t.isDuplicate()) {
+                                    rowBg = "background-color: #fff5f5;";
+                                }
                         %>
-                            <tr style="<%= t.isDuplicate() ? "background-color: #fff5f5;" : "" %>">
+                            <tr style="<%= rowBg %>">
                                 <td class="nowrap">
                                     <a href="${pageContext.request.contextPath}/AdminServlet?action=details&id=<%= t.getTicketId() %>" style="color: #003366; text-decoration: none;">
                                         <strong>#RV-<%= t.getTicketId() %></strong>
@@ -205,6 +227,9 @@
                                         <span class="badge stat-dup">Duplicate of #RV-<%= t.getDuplicateOf() %></span>
                                     <% } else { %>
                                         <span class="badge <%= statClass %>"><%= t.getStatus() %></span>
+                                        <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+                                            Tech: <strong><%= techDisplayName %></strong>
+                                        </div>
                                     <% } %>
                                 </td>
                                 <td class="nowrap">

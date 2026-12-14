@@ -14,7 +14,11 @@
     List<Ticket> ticketList = (List<Ticket>) request.getAttribute("ticketList");
     String selectedStatus = (String) request.getAttribute("selectedStatus");
     String keyword = (String) request.getAttribute("keyword");
-    double unitAvgHours = (request.getAttribute("unitAvgHours") != null) ? (Double) request.getAttribute("unitAvgHours") : 0.0;
+
+    double unitAvgHours = 0.0;
+    if (request.getAttribute("avgResolutionHours") != null) {
+        unitAvgHours = (Double) request.getAttribute("avgResolutionHours");
+    }
 
     int activeCount = 0;
     int highPrioCount = 0;
@@ -28,9 +32,15 @@
                 resolvedCount++;
             } else {
                 activeCount++;
-                if ("HIGH".equalsIgnoreCase(t.getPriority())) highPrioCount++;
-                if ("In Progress".equalsIgnoreCase(t.getStatus())) progressCount++;
-                if (t.isOverdue()) overdueCount++;
+                if ("HIGH".equalsIgnoreCase(t.getPriority())) {
+                    highPrioCount++;
+                }
+                if ("In Progress".equalsIgnoreCase(t.getStatus())) {
+                    progressCount++;
+                }
+                if (t.isOverdue()) {
+                    overdueCount++;
+                }
             }
         }
     }
@@ -174,12 +184,18 @@
                         <% } else {
                             for (Ticket t : ticketList) {
                                 String prioClass = "prio-med";
-                                if ("HIGH".equalsIgnoreCase(t.getPriority())) prioClass = "prio-high";
-                                else if ("LOW".equalsIgnoreCase(t.getPriority())) prioClass = "prio-low";
+                                if ("HIGH".equalsIgnoreCase(t.getPriority())) {
+                                    prioClass = "prio-high";
+                                } else if ("LOW".equalsIgnoreCase(t.getPriority())) {
+                                    prioClass = "prio-low";
+                                }
 
                                 String statClass = "stat-pending";
-                                if ("In Progress".equalsIgnoreCase(t.getStatus())) statClass = "stat-progress";
-                                else if ("Resolved".equalsIgnoreCase(t.getStatus())) statClass = "stat-resolved";
+                                if ("In Progress".equalsIgnoreCase(t.getStatus())) {
+                                    statClass = "stat-progress";
+                                } else if ("Resolved".equalsIgnoreCase(t.getStatus())) {
+                                    statClass = "stat-resolved";
+                                }
                         %>
                             <tr>
                                 <td class="nowrap">

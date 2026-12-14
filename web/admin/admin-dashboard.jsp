@@ -14,32 +14,64 @@
     List<Ticket> allTickets = (List<Ticket>) request.getAttribute("allTickets");
     List<User> technicians = (List<User>) request.getAttribute("technicians");
     Notice latestNotice = (Notice) request.getAttribute("latestNotice");
-    double overallAvgHours = (request.getAttribute("overallAvgHours") != null) ? (Double) request.getAttribute("overallAvgHours") : 0.0;
     Map<String, Double> unitAvgMap = (Map<String, Double>) request.getAttribute("unitAvgMap");
 
-    int totalTickets = (allTickets != null) ? allTickets.size() : 0;
+    double overallAvgHours = 0.0;
+    if (request.getAttribute("overallAvgHours") != null) {
+        overallAvgHours = (Double) request.getAttribute("overallAvgHours");
+    }
+
+    int totalTickets = 0;
+    if (allTickets != null) {
+        totalTickets = allTickets.size();
+    }
+
     int pendingCount = 0;
     int progressCount = 0;
     int duplicateCount = 0;
-    int elecCount = 0, plumbCount = 0, civilCount = 0, furnCount = 0;
+    int elecCount = 0;
+    int plumbCount = 0;
+    int civilCount = 0;
+    int furnCount = 0;
 
     if (allTickets != null) {
         for (Ticket t : allTickets) {
-            if ("Pending".equalsIgnoreCase(t.getStatus())) pendingCount++;
-            else if ("In Progress".equalsIgnoreCase(t.getStatus())) progressCount++;
-            if (t.isDuplicate()) duplicateCount++;
+            if ("Pending".equalsIgnoreCase(t.getStatus())) {
+                pendingCount++;
+            } else if ("In Progress".equalsIgnoreCase(t.getStatus())) {
+                progressCount++;
+            }
+            if (t.isDuplicate()) {
+                duplicateCount++;
+            }
 
-            if (t.getCategory().startsWith("Electrical")) elecCount++;
-            else if (t.getCategory().startsWith("Plumbing")) plumbCount++;
-            else if (t.getCategory().startsWith("Civil")) civilCount++;
-            else furnCount++;
+            if (t.getCategory().startsWith("Electrical")) {
+                elecCount++;
+            } else if (t.getCategory().startsWith("Plumbing")) {
+                plumbCount++;
+            } else if (t.getCategory().startsWith("Civil")) {
+                civilCount++;
+            } else {
+                furnCount++;
+            }
         }
     }
 
-    int elecPct = (totalTickets > 0) ? (elecCount * 100 / totalTickets) : 0;
-    int plumbPct = (totalTickets > 0) ? (plumbCount * 100 / totalTickets) : 0;
-    int civilPct = (totalTickets > 0) ? (civilCount * 100 / totalTickets) : 0;
-    int furnPct = (totalTickets > 0) ? (furnCount * 100 / totalTickets) : 0;
+    int elecPct = 0;
+    int plumbPct = 0;
+    int civilPct = 0;
+    int furnPct = 0;
+    if (totalTickets > 0) {
+        elecPct = elecCount * 100 / totalTickets;
+        plumbPct = plumbCount * 100 / totalTickets;
+        civilPct = civilCount * 100 / totalTickets;
+        furnPct = furnCount * 100 / totalTickets;
+    }
+
+    int staffCount = 0;
+    if (technicians != null) {
+        staffCount = technicians.size();
+    }
 %>
 <!DOCTYPE html>
 <html lang="en">
@@ -174,10 +206,15 @@
                             int bCount = 0;
                             if (allTickets != null) {
                                 for (Ticket t : allTickets) {
-                                    if (b.equalsIgnoreCase(t.getResidentialBlock())) bCount++;
+                                    if (b.equalsIgnoreCase(t.getResidentialBlock())) {
+                                        bCount++;
+                                    }
                                 }
                             }
-                            int bPct = (totalTickets > 0) ? (bCount * 100 / totalTickets) : 0;
+                            int bPct = 0;
+                            if (totalTickets > 0) {
+                                bPct = bCount * 100 / totalTickets;
+                            }
                     %>
                     <div class="bar-row">
                         <div class="bar-label">
@@ -236,9 +273,9 @@
                 <div class="panel-header">
                     <div>
                         <h2>3. Technician Performance &amp; Staff Management</h2>
-                        <p class="panel-sub">Real-time unit resolution metrics and technician account registry</p>
+                        <p class="panel-sub">Real-time individual resolution metrics and technician account registry</p>
                     </div>
-                    <span class="period-pill" style="margin-right: 0;"><%= (technicians != null ? technicians.size() : 0) %> Active Staff</span>
+                    <span class="period-pill" style="margin-right: 0;"><%= staffCount %> Active Staff</span>
                 </div>
 
                 <div class="table-wrap" style="margin-bottom: 18px;">
@@ -259,25 +296,46 @@
                         <tbody>
                         <% if (technicians != null) {
                             for (User tech : technicians) {
+                                String techUnit = "Unassigned";
+                                if (tech.getTechnicalUnit() != null && !tech.getTechnicalUnit().isEmpty()) {
+                                    techUnit = tech.getTechnicalUnit();
+                                }
+
                                 int assigned = 0;
                                 int resolved = 0;
                                 if (allTickets != null) {
                                     for (Ticket t : allTickets) {
-                                        if (!t.isDuplicate() && tech.getTechnicalUnit().equalsIgnoreCase(t.getAssignedUnit())) {
+                                        boolean isMatch = false;
+                                        if (t.getAssignedTechId() != null) {
+                                            isMatch = tech.getUserId().equalsIgnoreCase(t.getAssignedTechId());
+                                        } else {
+                                            isMatch = techUnit.equalsIgnoreCase(t.getAssignedUnit());
+                                        }
+
+                                        if (!t.isDuplicate() && isMatch) {
                                             assigned++;
-                                            if ("Resolved".equalsIgnoreCase(t.getStatus())) resolved++;
+                                            if ("Resolved".equalsIgnoreCase(t.getStatus())) {
+                                                resolved++;
+                                            }
                                         }
                                     }
                                 }
-                                int rate = (assigned > 0) ? (resolved * 100 / assigned) : 100;
-                                double uAvg = (unitAvgMap != null && unitAvgMap.containsKey(tech.getTechnicalUnit()))
-                                        ? unitAvgMap.get(tech.getTechnicalUnit()) : 0.0;
+
+                                int rate = 100;
+                                if (assigned > 0) {
+                                    rate = resolved * 100 / assigned;
+                                }
+
+                                double uAvg = 0.0;
+                                if (unitAvgMap != null && unitAvgMap.containsKey(techUnit)) {
+                                    uAvg = unitAvgMap.get(techUnit);
+                                }
                         %>
                             <tr>
                                 <td class="nowrap"><span class="staff-id"><%= tech.getUserId() %></span></td>
                                 <td class="nowrap"><strong><%= tech.getFullName() %></strong></td>
                                 <td class="nowrap"><%= tech.getPhone() %></td>
-                                <td class="nowrap"><%= tech.getTechnicalUnit() %></td>
+                                <td class="nowrap"><%= techUnit %></td>
                                 <td class="num-col"><%= assigned %></td>
                                 <td class="num-col"><%= resolved %></td>
                                 <td class="nowrap num-col"><%= uAvg %> hrs</td>
@@ -294,7 +352,7 @@
                     </table>
                 </div>
 
-                <!-- Add New Technician Form (CRUD Create) -->
+                <!-- Add New Technician Form -->
                 <form action="${pageContext.request.contextPath}/AdminServlet" method="post" class="no-print" style="background: #f8fafc; padding: 14px; border-radius: 6px; border: 1px solid #e2e8f0;">
                     <input type="hidden" name="action" value="addTechnician">
                     <div style="font-weight: bold; font-size: 13px; color: #003366; margin-bottom: 10px;">+ Register New Technician Staff</div>
@@ -355,9 +413,15 @@
                         </div>
                     </div>
 
+                    <%
+                        String noticeDisplay = "None published yet";
+                        if (latestNotice != null) {
+                            noticeDisplay = latestNotice.getNoticeTitle() + " (" + latestNotice.getTargetBlock() + ")";
+                        }
+                    %>
                     <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 4px;">
                         <small style="color: #64748b;">
-                            Latest Published Notice: <strong><%= (latestNotice != null) ? latestNotice.getNoticeTitle() + " (" + latestNotice.getTargetBlock() + ")" : "None published yet" %></strong>
+                            Latest Published Notice: <strong><%= noticeDisplay %></strong>
                         </small>
                         <button type="submit" class="btn btn-primary">Publish Notice to Students</button>
                     </div>
